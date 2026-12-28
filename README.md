@@ -59,34 +59,94 @@ The system records approval decisions and audit events to support accountability
 ## 4. Project Structure
 
 ```text
+
 neirah-approvals/
+│
 ├── backend/
+│   │
 │   ├── prisma/
 │   │   ├── migrations/
-│   │   └── schema.prisma
+│   │   │   ├── 20261228042819_init/
+│   │   │   │   └── migration.sql
+│   │   │   └── migration_lock.toml
+│   │   │
+│   │   ├── schema.prisma
+│   │   └── seed.ts
+│   │
 │   ├── src/
 │   │   ├── config/
+│   │   │   └── database.ts
+│   │   │
 │   │   ├── controllers/
+│   │   │   ├── approval.controller.ts
+│   │   │   ├── audit.controller.ts
+│   │   │   └── request.controller.ts
+│   │   │
 │   │   ├── routes/
+│   │   │   └── request.routes.ts
+│   │   │
 │   │   ├── generated/
+│   │   │   └── prisma/
+│   │   │       ├── browser.ts
+│   │   │       ├── client.ts
+│   │   │       ├── commonInputTypes.ts
+│   │   │       ├── enums.ts
+│   │   │       ├── internal/
+│   │   │       ├── models/
+│   │   │       └── models.ts
+│   │   │
 │   │   ├── app.ts
 │   │   └── server.ts
+│   │
 │   ├── tests/
+│   │   ├── setup.test.ts
+│   │   ├── request.controller.test.ts
+│   │   ├── approval.controller.test.ts
+│   │   ├── approval.reads.test.ts
+│   │   ├── audit.controller.test.ts
+│   │   └── concurrency.test.ts
+│   │
+│   ├── .env                  (local only, not committed)
+│   ├── package.json
+│   ├── package-lock.json
 │   ├── prisma.config.ts
-│   ├── vitest.config.mts
-│   └── package.json
+│   ├── tsconfig.json
+│   └── vitest.config.mts
+│
 ├── frontend/
+│   │
 │   ├── app/
+│   │   ├── lib/
+│   │   │   └── api.ts
+│   │   ├── favicon.ico
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   │
 │   ├── public/
-│   └── package.json
+│   │   ├── file.svg
+│   │   ├── globe.svg
+│   │   ├── next.svg
+│   │   ├── vercel.svg
+│   │   └── window.svg
+│   │
+│   ├── .env.local             (local only, not committed)
+│   ├── .gitignore
+│   ├── eslint.config.mjs
+│   ├── next.config.ts
+│   ├── package.json
+│   ├── package-lock.json
+│   └── tsconfig.json
+│
 ├── docs/
 │   ├── ERD.md
 │   ├── permission-matrix.md
 │   ├── API-DOCUMENTATION.md
 │   ├── TEST-REPORT.md
 │   └── AI-DISCLOSURE.md
-├── README.md
-└── .gitignore
+│
+├── .gitignore
+└── README.md
 ```
 
 ## 5. Prerequisites
@@ -97,6 +157,7 @@ Install the following before running the application:
 - npm
 - PostgreSQL
 - Git
+
 
 ## 6. Backend Setup
 
@@ -114,9 +175,7 @@ Install dependencies:
 npm install
 ```
 
-Create a `.env` file inside the backend directory.
-
-Configure the database connection:
+Create a `.env` file inside the backend directory:
 
 ```env
 DATABASE_URL="postgresql://USERNAME:PASSWORD@localhost:5432/neirah_approvals"
@@ -131,21 +190,36 @@ Generate the Prisma client:
 npx prisma generate
 ```
 
+Validate the Prisma schema:
+
+```bash
+npx prisma validate
+```
+
 Apply database migrations:
 
 ```bash
 npx prisma migrate deploy
 ```
 
-Start the development server:
+Seed the database with demonstration roles and users:
+
+```bash
+npx prisma db seed
+```
+
+The seed operation creates or verifies three roles and four demonstration users. It is safe to run repeatedly.
+
+**Important:** The demonstration user records contain placeholder password hashes. Authentication and password-based login are not implemented.
+
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-Backend URL:
+Backend URL: `http://localhost:5000`
 
-http://localhost:5000
 
 ## 7. Frontend Setup
 
